@@ -3,308 +3,224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nudify Undress Scrape — Nakedly API Reference</title>
+<title>Nudify Undress — Snippet by SHANZ</title>
 <style>
   :root {
-    --bg: #0b0710;
-    --bg2: #130a1c;
-    --card: #1a1024;
-    --line: #2e1c3f;
-    --txt: #f3eaf8;
-    --mut: #a58ab8;
-    --pink: #ec4899;
+    --bg: #0a0912;
+    --panel: #12101d;
+    --panel2: #171423;
+    --line: #2a2440;
+    --txt: #ece9f7;
+    --mut: #8f86ad;
     --purple: #a855f7;
-    --grad: linear-gradient(90deg, #a855f7 0%, #ec4899 100%);
+    --pink: #ec4899;
+    --green: #4ade80;
+    --grad: linear-gradient(90deg, #a855f7, #ec4899);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
   body {
-    background: radial-gradient(1200px 600px at 20% -10%, #2a1238 0%, transparent 60%), var(--bg);
+    background: radial-gradient(900px 500px at 80% -10%, #2a1535 0%, transparent 55%), var(--bg);
     color: var(--txt);
-    font: 15px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 14px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
   }
   a { color: var(--pink); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-  header.hero { padding: 56px 0 28px; }
-  .badge {
-    display: inline-flex; gap: 8px; align-items: center;
-    font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-    background: rgba(168,85,247,.14); border: 1px solid rgba(168,85,247,.4);
-    color: #d8b4fe; padding: 5px 12px; border-radius: 999px;
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 16px 22px; border-bottom: 1px solid var(--line);
+    background: rgba(10,9,18,.85); backdrop-filter: blur(10px);
+    position: sticky; top: 0; z-index: 10;
   }
-  h1 {
-    font-size: clamp(30px, 5vw, 48px); line-height: 1.1; margin: 16px 0 10px;
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--grad); box-shadow: 0 0 14px var(--purple); }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--mut); border: 1px solid var(--line);
+    padding: 5px 10px; border-radius: 999px; background: var(--panel);
+  }
+  .chip b { color: var(--txt); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    font-size: 12.5px; font-weight: 700; color: #fff; border: 0; border-radius: 10px;
+    padding: 8px 14px; background: var(--grad); font-family: inherit;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.ghost { background: var(--panel); border: 1px solid var(--line); color: var(--txt); }
+  .btn.ghost:hover { border-color: var(--purple); filter: none; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 26px 18px 60px; }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px); letter-spacing: -.02em; line-height: 1.15;
     background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
-    letter-spacing: -.02em;
+    display: inline-block;
   }
-  .sub { color: var(--mut); max-width: 640px; }
-  .credit {
-    margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-    font-size: 13px;
-  }
-  .credit b { color: #fff; }
-  .credit a {
-    border: 1px solid var(--line); background: var(--card); padding: 5px 12px; border-radius: 999px;
-    color: var(--txt);
-  }
-  .credit a:hover { border-color: var(--pink); text-decoration: none; }
-  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 0 8px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
-  nav.toc a {
-    font-size: 13px; color: var(--mut); border: 1px solid var(--line);
-    padding: 4px 12px; border-radius: 999px;
-  }
-  nav.toc a:hover { color: #fff; border-color: var(--purple); text-decoration: none; }
+  .hero p { color: var(--mut); margin-top: 8px; max-width: 720px; }
+  .hero .src { margin-top: 10px; font-size: 12.5px; }
 
-  section { padding: 26px 0; }
-  h2 { font-size: 22px; margin-bottom: 14px; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
-  h2::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: var(--grad); }
-  h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--mut); margin: 18px 0 8px; }
   .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    margin-top: 22px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; overflow: hidden;
   }
-  .grid { display: grid; gap: 14px; }
-  .grid.g2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-  .grid.g3 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
-  .kv { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; font-size: 14px; }
-  .kv dt { color: var(--mut); }
-  .kv dd { word-break: break-all; }
-  code, .mono { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-size: 13px; }
-  code { background: rgba(168,85,247,.12); border: 1px solid rgba(168,85,247,.25); padding: 1px 6px; border-radius: 6px; color: #e9d5ff; }
-  pre {
-    background: #0e0815; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
-    overflow-x: auto; font-size: 12.5px; line-height: 1.55;
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 12px 16px; background: var(--panel2); border-bottom: 1px solid var(--line);
   }
-  pre code { background: none; border: 0; padding: 0; color: #e9d5ff; }
+  .file { display: flex; align-items: center; gap: 10px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+  .file .tag {
+    font-family: ui-sans-serif, system-ui, sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: .06em;
+    color: #0a0912; background: #eab308; padding: 2px 7px; border-radius: 5px;
+  }
+  .file .name { color: #d8b4fe; }
+  .file .meta { color: var(--mut); }
+  .card-actions { display: flex; gap: 8px; }
 
-  .endpoints { display: flex; flex-direction: column; gap: 8px; }
-  .ep-group { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
-  .ep-group summary { cursor: pointer; font-weight: 600; font-size: 14px; }
-  .ep-group summary span { color: var(--mut); font-weight: 400; margin-left: 8px; }
-  .ep-list { padding: 10px 0 2px 4px; display: grid; gap: 6px; }
-  .ep-list a { color: var(--txt); font-size: 13px; }
-  .ep-list a:hover { color: var(--pink); }
+  .code-wrap { position: relative; }
+  pre.code {
+    max-height: 62vh; overflow: auto; padding: 16px 0 26px;
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 12px; line-height: 1.65; tab-size: 2;
+  }
+  .code .ln {
+    display: grid; grid-template-columns: 56px 1fr; gap: 0;
+  }
+  .code .ln .no {
+    text-align: right; padding-right: 14px; color: #4b4268; user-select: none;
+    border-right: 1px solid var(--line);
+  }
+  .code .ln .tx { padding-left: 16px; white-space: pre; color: #dcd7ef; }
+  .code .c { color: #6f6790; }
+  .code .s { color: #7ee787; }
+  .code .k { color: #d2a8ff; }
+  .code .n { color: #79c0ff; }
 
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  .tab {
-    background: transparent; color: var(--mut); border: 1px solid var(--line);
-    padding: 6px 14px; border-radius: 999px; font-size: 13px; cursor: pointer;
-  }
-  .tab.active { background: var(--grad); border-color: transparent; color: #fff; font-weight: 700; }
-  .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
-  .cat-item {
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    padding: 8px; text-align: center; transition: border-color .15s, transform .15s;
-  }
-  .cat-item:hover { border-color: var(--pink); transform: translateY(-2px); }
-  .cat-item img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: #0e0815; }
-  .cat-item .name { font-size: 13px; font-weight: 700; margin-top: 8px; }
-  .cat-item .prompt { font-size: 11px; color: var(--mut); }
-
-  .flow { counter-reset: step; display: grid; gap: 10px; }
-  .flow li {
-    list-style: none; background: var(--card); border: 1px solid var(--line);
-    border-radius: 12px; padding: 12px 14px 12px 46px; position: relative; font-size: 14px;
-  }
-  .flow li::before {
-    counter-increment: step; content: counter(step);
-    position: absolute; left: 12px; top: 11px; width: 24px; height: 24px; border-radius: 50%;
-    background: var(--grad); color: #fff; font-size: 12px; font-weight: 800;
-    display: grid; place-items: center;
+  pre.raw {
+    max-height: 62vh; overflow: auto; padding: 16px 18px;
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 12px; line-height: 1.65; white-space: pre; color: #dcd7ef;
   }
 
-  input[type=search] {
-    width: 100%; background: #0e0815; border: 1px solid var(--line); color: var(--txt);
-    padding: 10px 14px; border-radius: 10px; font-size: 14px; outline: none;
+  .foot {
+    margin-top: 26px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding-top: 18px; border-top: 1px solid var(--line); color: var(--mut); font-size: 12.5px;
   }
-  input[type=search]:focus { border-color: var(--purple); }
-  .msg-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
-  .msg-table th, .msg-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .msg-table th { color: var(--mut); font-weight: 600; position: sticky; top: 0; background: var(--card); }
-  .msg-table td:first-child { color: #d8b4fe; white-space: nowrap; }
-  .msg-scroll { max-height: 460px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
-  .msg-count { font-size: 12px; color: var(--mut); margin-top: 8px; }
-
-  footer { padding: 40px 0 60px; color: var(--mut); font-size: 13px; text-align: center; border-top: 1px solid var(--line); margin-top: 30px; }
+  .credit { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .credit b { color: var(--txt); }
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px);
+    background: #171423; border: 1px solid var(--purple); color: #fff; font-size: 13px; font-weight: 600;
+    padding: 10px 16px; border-radius: 12px; opacity: 0; pointer-events: none; transition: .2s;
+    box-shadow: 0 12px 30px rgba(0,0,0,.45); z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 640px) {
+    .top { padding: 12px 14px; }
+    .wrap { padding: 18px 12px 40px; }
+    .code .ln { grid-template-columns: 40px 1fr; }
+    .code .ln .tx { padding-left: 10px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <span class="badge">Scrape / API Reference</span>
-    <h1>Nudify Undress — Nakedly</h1>
-    <p class="sub">Data lengkap hasil scrape <a href="https://nudify.now/tools/undress?id=29&amp;module_key=undress&amp;ref=3vqrn" target="_blank" rel="noopener">nudify.now/tools/undress</a>: endpoint API, payload generate, kategori, safety rules, dan semua teks i18n.</p>
-    <div class="credit">
-      <span>Credit: <b>SHANZ</b></span>
-      <a href="https://whatsapp.com/channel/0029Vb9A26Y9Gv7RTyhVxL3T" target="_blank" rel="noopener">Saluran WhatsApp</a>
+  <div class="top">
+    <div class="brand"><span class="dot"></span> Nudify Undress · Snippet</div>
+    <div class="top-actions">
+      <span class="chip">Credit <b>SHANZ</b></span>
+      <a class="chip" href="https://whatsapp.com/channel/0029Vb9A26Y9Gv7RTyhVxL3T" target="_blank" rel="noopener">WhatsApp Channel</a>
     </div>
-  </header>
+  </div>
 
-  <nav class="toc">
-    <a href="#info">Info App</a>
-    <a href="#kategori">Kategori</a>
-    <a href="#payload">Payload Generate</a>
-    <a href="#flow">Flow</a>
-    <a href="#endpoints">Endpoints</a>
-    <a href="#safety">Safety</a>
-    <a href="#i18n">Teks i18n</a>
-  </nav>
+  <div class="wrap">
+    <div class="hero">
+      <h1>nudify-undress-scrape.js</h1>
+      <p>Kode hasil scrape tool Undress di Nakedly (nudify.now). Copy atau download langsung dari halaman ini — satu file JS, siap dipakai.</p>
+      <p class="src">Sumber: <a href="https://nudify.now/tools/undress?id=29&amp;module_key=undress&amp;ref=3vqrn" target="_blank" rel="noopener">nudify.now/tools/undress?id=29</a></p>
+    </div>
 
-  <section id="info">
-    <h2>Info App</h2>
-    <div class="grid g2">
-      <div class="card">
-        <dl class="kv" id="app-kv"></dl>
+    <div class="card">
+      <div class="card-head">
+        <div class="file">
+          <span class="tag">JS</span>
+          <span class="name">nudify-undress-scrape.js</span>
+          <span class="meta" id="file-meta">…</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn" id="copy-btn" type="button">Copy kode</button>
+          <a class="btn ghost" id="dl-btn" href="nudify-undress-scrape.js" download>Download</a>
+        </div>
       </div>
-      <div class="card">
-        <h3 style="margin-top:0">Sign Request</h3>
-        <p class="sub" style="font-size:13.5px;margin-bottom:10px">Header wajib + query <code>timestamp</code>, <code>nonce</code>, dan <code>sign</code>.</p>
-        <pre><code>sign = md5(url + sorted_query_string + salt)</code></pre>
+      <div class="code-wrap">
+        <pre class="code" id="code"><span class="no">memuat kode…</span></pre>
       </div>
     </div>
-  </section>
 
-  <section id="kategori">
-    <h2>Kategori Undress</h2>
-    <div class="tabs" id="cat-tabs"></div>
-    <div class="cat-grid" id="cat-grid"></div>
-  </section>
-
-  <section id="payload">
-    <h2>Payload Generate</h2>
-    <div class="card">
-      <p style="font-size:13.5px;margin-bottom:10px"><code>POST /tool/runpod</code></p>
-      <pre><code id="payload-pre"></code></pre>
+    <div class="foot">
+      <div class="credit">
+        <span>Credit:</span> <b>SHANZ</b>
+        <span>·</span>
+        <a href="https://whatsapp.com/channel/0029Vb9A26Y9Gv7RTyhVxL3T" target="_blank" rel="noopener">https://whatsapp.com/channel/0029Vb9A26Y9Gv7RTyhVxL3T</a>
+      </div>
+      <span id="lines-meta"></span>
     </div>
-  </section>
+  </div>
 
-  <section id="flow">
-    <h2>Flow Generasi</h2>
-    <ol class="flow" id="flow-list"></ol>
-  </section>
+  <div class="toast" id="toast">Tersalin!</div>
 
-  <section id="endpoints">
-    <h2>Endpoints API</h2>
-    <p class="sub" style="font-size:13.5px;margin-bottom:12px">Base URL: <code id="api-base"></code></p>
-    <div class="endpoints" id="ep-list"></div>
-  </section>
-
-  <section id="safety">
-    <h2>Safety Rules</h2>
-    <div class="card">
-      <dl class="kv" id="safety-kv"></dl>
-    </div>
-  </section>
-
-  <section id="i18n">
-    <h2>Teks i18n (messages)</h2>
-    <input type="search" id="msg-search" placeholder="Cari key atau teks... (misal: upload, upgrade, mode)">
-    <div class="msg-scroll">
-      <table class="msg-table">
-        <thead><tr><th>Key</th><th>Value</th></tr></thead>
-        <tbody id="msg-body"></tbody>
-      </table>
-    </div>
-    <div class="msg-count" id="msg-count"></div>
-  </section>
-</div>
-
-<footer>
-  Scraped data · Credit: SHANZ · <a href="https://whatsapp.com/channel/0029Vb9A26Y9Gv7RTyhVxL3T" target="_blank" rel="noopener">WhatsApp Channel</a>
-</footer>
-
-<script src="data.js"></script>
 <script>
-(function () {
-  const D = window.NUDIFY_UNDRESS;
-  const $ = (s) => document.querySelector(s);
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+(async function () {
+  const el = document.getElementById('code');
+  const toast = document.getElementById('toast');
+  let raw = '';
 
-  // App info
-  const appRows = [
-    ['Nama App', D.app.name],
-    ['API Base', D.app.apiBase],
-    ['App Version', D.app.appVersion],
-    ['App ID', D.app.appId],
-    ['Tool ID', D.app.toolId],
-    ['Module Key', D.app.moduleKey],
-    ['Ref', D.app.ref],
-    ['Sign Salt', D.app.signSalt],
-    ['Sign Algo', D.app.signAlgo],
-    ['Headers', D.app.headers.join(', ')],
-  ];
-  $('#app-kv').innerHTML = appRows.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="mono">${esc(v)}</dd>`).join('');
-  $('#api-base').textContent = D.app.apiBase;
-
-  // Categories
-  const catLabels = { mode: 'Mode', breast_size: 'Breast Size', pussy_haircut: 'Pussy Haircut', age: 'Age', body_type: 'Body Type' };
-  const base = D.site;
-  function renderCat(key) {
-    $('#cat-grid').innerHTML = D.categories[key].map((c) => `
-      <div class="cat-item">
-        <img loading="lazy" src="https://nudify.now${esc(c.img)}" alt="${esc(c.name)}">
-        <div class="name">${esc(c.label || c.name)}</div>
-        <div class="prompt mono">${esc(c.prompt)}</div>
-      </div>`).join('');
+  function esc(s) {
+    return s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   }
-  const catKeys = Object.keys(D.categories);
-  $('#cat-tabs').innerHTML = catKeys.map((k, i) =>
-    `<button class="tab${i === 0 ? ' active' : ''}" data-key="${esc(k)}">${esc(catLabels[k] || k)}</button>`).join('');
-  $('#cat-tabs').addEventListener('click', (e) => {
-    const btn = e.target.closest('.tab');
-    if (!btn) return;
-    document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t === btn));
-    renderCat(btn.dataset.key);
-  });
-  renderCat(catKeys[0]);
 
-  // Payload
-  $('#payload-pre').textContent = JSON.stringify(D.generatePayload, null, 2);
+  try {
+    const res = await fetch('nudify-undress-scrape.js', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    raw = await res.text();
+  } catch (e) {
+    el.innerHTML = '<span class="no">!</span><span class="tx">Gagal memuat kode: ' + esc(String(e.message || e)) + '</span>';
+    return;
+  }
 
-  // Flow
-  $('#flow-list').innerHTML = D.flow.map((s) => `<li>${esc(s)}</li>`).join('');
+  const lines = raw.split('\n');
+  const max = 4000;
+  const html = lines.slice(0, max).map((line, i) => {
+    const no = String(i + 1).padStart(4, ' ');
+    return '<div class="ln"><span class="no">' + no + '</span><span class="tx">' + esc(line) + '</span></div>';
+  }).join('');
+  el.innerHTML = html;
 
-  // Endpoints
-  const epLabels = {
-    auth: 'Auth', user: 'User', tools: 'Tools', upload: 'Upload', generated: 'Generated',
-    faceLibrary: 'Face Library', lora: 'LoRA', pay: 'Payment', messages: 'Messages', other: 'Lainnya',
-  };
-  $('#ep-list').innerHTML = Object.entries(D.endpoints).map(([group, list]) => `
-    <details class="ep-group" open>
-      <summary>${esc(epLabels[group] || group)}<span>${list.length} endpoint</span></summary>
-      <div class="ep-list">
-        ${list.map((ep) => `<a class="mono" href="${esc(D.app.apiBase + ep)}" target="_blank" rel="noopener">${esc(ep)}</a>`).join('')}
-      </div>
-    </details>`).join('');
+  document.getElementById('file-meta').textContent = (raw.length / 1024).toFixed(1) + ' KB · ' + lines.length + ' baris';
+  document.getElementById('lines-meta').textContent = lines.length + ' baris' + (lines.length > max ? ' (tampil ' + max + ')' : '');
 
-  // Safety
-  const safety = D.safety;
-  $('#safety-kv').innerHTML = Object.entries(safety).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
-
-  // i18n
-  const flat = [];
-  (function walk(obj, prefix) {
-    for (const [k, v] of Object.entries(obj)) {
-      const key = prefix ? prefix + '.' + k : k;
-      if (v && typeof v === 'object') walk(v, key);
-      else flat.push([key, String(v)]);
+  document.getElementById('copy-btn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(raw);
+      showToast('Kode tersalin (' + (raw.length / 1024).toFixed(1) + ' KB)');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = raw;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Kode tersalin');
     }
-  })(D.messages, '');
-  const msgBody = $('#msg-body');
-  const msgCount = $('#msg-count');
-  function renderMsgs(q) {
-    const query = (q || '').trim().toLowerCase();
-    const rows = query
-      ? flat.filter(([k, v]) => k.toLowerCase().includes(query) || v.toLowerCase().includes(query))
-      : flat;
-    msgBody.innerHTML = rows.slice(0, 500).map(([k, v]) =>
-      `<tr><td class="mono">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
-    msgCount.textContent = rows.length + ' teks' + (rows.length > 500 ? ' (tampil 500 pertama)' : '');
+  });
+
+  let t;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(t);
+    t = setTimeout(() => toast.classList.remove('show'), 1800);
   }
-  $('#msg-search').addEventListener('input', (e) => renderMsgs(e.target.value));
-  renderMsgs('');
 })();
 </script>
 </body>
